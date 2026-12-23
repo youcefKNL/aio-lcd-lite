@@ -1,0 +1,552 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thermalright Wonder Vision" Width="1140" Height="860" MinWidth="860" MinHeight="620"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="{DynamicResource Fond}" Foreground="{DynamicResource Texte}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+  <Window.Resources>
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Margin="-3" CornerRadius="10" BorderThickness="2" BorderBrush="{DynamicResource Accent}"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Titre" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/>
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{DynamicResource Discret}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+      <Setter Property="Background" Value="{DynamicResource Carte}"/>
+      <Setter Property="Padding" Value="14,0"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" RenderTransformOrigin="0.5,0.5">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Survol}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value></Setter></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Rouge" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="{DynamicResource Danger}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" CornerRadius="8" Background="{TemplateBinding Background}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.88"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.7"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Croix" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Width" Value="28"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid Background="Transparent">
+              <Ellipse x:Name="Rond" Margin="3" Fill="#B3000000"/>
+              <Path Data="M0,0 L8,8 M8,0 L0,8" Stroke="White" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Rond" Property="Fill" Value="{DynamicResource Danger}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Rond" Property="Opacity" Value="0.7"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Choix" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Texte}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="10,0" MinHeight="34"><ContentPresenter VerticalAlignment="Center"/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Survol}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <BooleanToVisibilityConverter x:Key="Visible"/>
+    <Style x:Key="Repli" TargetType="ToggleButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Texte}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="8,0,10,0" Margin="-8,0,0,0" Height="32">
+              <StackPanel Orientation="Horizontal">
+                <Path x:Name="Chevron" Data="M0,0 L5,5 L0,10" Stroke="{DynamicResource Discret}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Width="7" Height="12" VerticalAlignment="Center" Margin="2,0,11,0" RenderTransformOrigin="0.4,0.45"/>
+                <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{TemplateBinding Content}"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chevron" Property="RenderTransform"><Setter.Value><RotateTransform Angle="90"/></Setter.Value></Setter></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Survol}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Pastille" TargetType="RadioButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="ToolTip" Value="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Background="Transparent" Width="30" Height="32">
+              <Ellipse x:Name="Anneau" Width="28" Height="28" StrokeThickness="2" Stroke="Transparent"/>
+              <Ellipse Width="20" Height="20" Fill="{TemplateBinding Background}" Stroke="{DynamicResource Piste}" StrokeThickness="1"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Anneau" Property="Stroke" Value="{DynamicResource Accent}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource Texte}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource Texte}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" Background="{DynamicResource Fond}" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent" Padding="8,0" Height="32">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent" MinHeight="32">
+              <Border x:Name="Piste" Width="42" Height="24" CornerRadius="12" Background="{DynamicResource Piste}">
+                <Ellipse Width="20" Height="20" Margin="2,0" HorizontalAlignment="Left" Fill="White">
+                  <Ellipse.RenderTransform><TranslateTransform x:Name="Pouce"/></Ellipse.RenderTransform>
+                </Ellipse>
+              </Border>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Piste" Property="Background" Value="{DynamicResource Accent}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Piste" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Texte}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="B" CornerRadius="6" Background="Transparent" Height="28">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource Segment}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Zone" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RepeatButton">
+            <Grid Background="Transparent">
+              <Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="Slider">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Track x:Name="PART_Track" Height="28">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Style="{StaticResource Zone}" Background="{DynamicResource Accent}" Command="Slider.DecreaseLarge"/>
+              </Track.DecreaseRepeatButton>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Style="{StaticResource Zone}" Background="{DynamicResource Piste}" Command="Slider.IncreaseLarge"/>
+              </Track.IncreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb Width="22" Height="22" Cursor="Hand">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Ellipse Fill="White" Stroke="{DynamicResource Piste}" StrokeThickness="1"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Ligne" TargetType="ListBoxItem">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Texte}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="8,0" MinHeight="36">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Fond}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{DynamicResource Survol}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="MinWidth" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Border Background="Transparent"><Border Margin="3" CornerRadius="3" Background="{DynamicResource Piste}"/></Border>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ListBoxItem">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="AutomationProperties.Name" Value="{Binding Nom}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,14,14"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <StackPanel Width="160">
+              <Grid>
+              <Border x:Name="Anneau" BorderThickness="3" BorderBrush="Transparent" CornerRadius="12" Padding="2">
+                <Grid Height="68">
+                  <Border CornerRadius="8" Background="{DynamicResource Survol}">
+                    <TextBlock Text="&#xE91B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="22" Foreground="{DynamicResource Discret}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <Border CornerRadius="8">
+                    <Border.Background><ImageBrush ImageSource="{Binding Vignette}" Stretch="UniformToFill"/></Border.Background>
+                  </Border>
+                  <Border x:Name="Badge" Width="22" Height="22" Margin="5" CornerRadius="11" Background="#B3000000" HorizontalAlignment="Left" VerticalAlignment="Bottom" ToolTip="{Binding Genre}">
+                    <TextBlock Text="{Binding Glyphe}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                </Grid>
+              </Border>
+              <Button x:Name="Croix" Style="{StaticResource Croix}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,5,0"
+                      ToolTip="{Binding NomSuppression}" AutomationProperties.Name="{Binding NomSuppression}"/>
+              </Grid>
+              <TextBlock x:Name="Legende" Text="{Binding Nom}" ToolTip="{Binding Nom}" Margin="6,4,6,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Discret}"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <DataTrigger Binding="{Binding Glyphe}" Value="{x:Null}"><Setter TargetName="Badge" Property="Visibility" Value="Collapsed"/></DataTrigger>
+              <DataTrigger Binding="{Binding Supprimable}" Value="False"><Setter TargetName="Croix" Property="Visibility" Value="Collapsed"/></DataTrigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Anneau" Property="BorderBrush" Value="{DynamicResource Survol}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Anneau" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="Legende" Property="Foreground" Value="{DynamicResource Texte}"/>
+                <Setter TargetName="Legende" Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition/>
+      <ColumnDefinition Width="332"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- L'aperçu reste en place : seule la bibliothèque défile -->
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition/>
+      </Grid.RowDefinitions>
+
+      <!-- L'écran de l'AIO, posé dans la lumière qu'il diffuse -->
+      <Grid>
+        <Image x:Name="Halo" Stretch="Fill" Opacity="0.8" RenderOptions.BitmapScalingMode="Linear" IsHitTestVisible="False">
+          <Image.OpacityMask>
+            <RadialGradientBrush RadiusX="0.5" RadiusY="0.5">
+              <GradientStop Color="#FF000000" Offset="0.7"/>
+              <GradientStop Color="#00000000" Offset="1"/>
+            </RadialGradientBrush>
+          </Image.OpacityMask>
+        </Image>
+        <Viewbox Margin="40,28,40,24" MaxWidth="760">
+          <Border Width="816" Height="376" CornerRadius="24" Background="#0B0B0C" BorderBrush="#3A3A3E" BorderThickness="1" AutomationProperties.Name="Aperçu de l'écran">
+            <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.3"/></Border.Effect>
+            <Grid Margin="7">
+              <Border CornerRadius="17"><Border.Background><ImageBrush x:Name="Apercu" Stretch="Fill"/></Border.Background></Border>
+              <Viewbox><Canvas x:Name="Scene" Width="1600" Height="720" ClipToBounds="True" Background="Transparent" KeyboardNavigation.DirectionalNavigation="None"/></Viewbox>
+            </Grid>
+          </Border>
+        </Viewbox>
+      </Grid>
+
+      <StackPanel Grid.Row="1" Margin="32,0,32,22">
+        <Border HorizontalAlignment="Center" Background="{DynamicResource Carte}" CornerRadius="14" Padding="12,5,14,6">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="Voyant" Width="8" Height="8" Margin="0,2,8,0" Fill="{DynamicResource Discret}"/>
+            <TextBlock x:Name="Etat" Text="Recherche de l'écran…" FontSize="13" TextTrimming="CharacterEllipsis" MaxWidth="560" AutomationProperties.LiveSetting="Polite"/>
+          </StackPanel>
+        </Border>
+        <TextBlock x:Name="Aide" Style="{StaticResource Note}" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,8,0,0" Text="Glissez une donnée pour la placer. Tirez le rond bleu pour changer sa taille."/>
+      </StackPanel>
+
+      <DockPanel Grid.Row="2" Margin="32,0,32,12">
+        <Button x:Name="Ajouter" DockPanel.Dock="Right" Content="Importer…" AutomationProperties.Name="Importer une image ou une vidéo"/>
+        <TextBlock Style="{StaticResource Titre}" Margin="0" VerticalAlignment="Center" Text="Images et vidéos"/>
+      </DockPanel>
+
+      <ScrollViewer Grid.Row="3" Margin="0,0,4,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="27,4,8,16">
+          <Border x:Name="CarteAlbum" Background="{DynamicResource Carte}" CornerRadius="14" Padding="16,12" Margin="5,0,14,16" Visibility="Collapsed">
+            <StackPanel>
+              <DockPanel>
+                <Button x:Name="AjouterPhotos" DockPanel.Dock="Right" Background="{DynamicResource Fond}" Content="Ajouter des photos…"/>
+                <ToggleButton x:Name="Deplier" Style="{StaticResource Repli}" HorizontalAlignment="Left" AutomationProperties.Name="Photos et réglages de l'album"/>
+              </DockPanel>
+              <StackPanel x:Name="CorpsAlbum" Visibility="{Binding IsChecked, ElementName=Deplier, Converter={StaticResource Visible}}">
+              <TextBlock x:Name="AlbumVide" Style="{StaticResource Note}" Margin="0,8,0,4" Text="Ajoutez des photos pour lancer le diaporama."/>
+              <ScrollViewer MaxHeight="220" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <ListBox x:Name="Photos" AutomationProperties.Name="Photos de l'album">
+                  <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+                  <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                </ListBox>
+              </ScrollViewer>
+              <TextBlock Margin="0,4,0,6" Text="Transition"/>
+              <Border Background="{DynamicResource Fond}" CornerRadius="8" Padding="2">
+                <UniformGrid x:Name="Transitions" Rows="1">
+                  <RadioButton GroupName="Transition" Tag="Hasard" Content="Au hasard"/>
+                  <RadioButton GroupName="Transition" Tag="Fondu" Content="Fondu"/>
+                  <RadioButton GroupName="Transition" Tag="Noir" Content="Au noir"/>
+                  <RadioButton GroupName="Transition" Tag="Glissé" Content="Glissé"/>
+                  <RadioButton GroupName="Transition" Tag="Zoom" Content="Zoom"/>
+                  <RadioButton GroupName="Transition" Tag="Volet" Content="Volet"/>
+                </UniformGrid>
+              </Border>
+              <DockPanel MinHeight="44" Margin="0,6,0,0">
+                <TextBlock VerticalAlignment="Center" Width="130" Text="Durée par photo"/>
+                <TextBlock x:Name="DureeLue" DockPanel.Dock="Right" VerticalAlignment="Center" Width="40" TextAlignment="Right"/>
+                <Slider x:Name="Duree" VerticalAlignment="Center" Minimum="3" Maximum="60" SmallChange="1" LargeChange="5" AutomationProperties.Name="Durée par photo, en secondes"/>
+              </DockPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <ListBox x:Name="Fonds" AutomationProperties.Name="Fond">
+            <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+            <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+          </ListBox>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Panneau de réglages -->
+    <Border Grid.Column="1" Background="{DynamicResource Carte}" BorderBrush="{DynamicResource Survol}" BorderThickness="1,1,0,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="20,0,20,16">
+          <Border Height="1" Background="{DynamicResource Survol}" Margin="0,0,0,12"/>
+          <TextBlock Margin="0,0,0,4" Text="Thème"/>
+          <Border Background="{DynamicResource Fond}" CornerRadius="8" Padding="2" Margin="0,0,0,6">
+            <UniformGrid x:Name="Themes" Rows="1">
+              <RadioButton GroupName="Theme" Tag="Auto" AutomationProperties.Name="Auto, comme Windows" ToolTip="Auto, comme Windows">
+                <StackPanel Orientation="Horizontal">
+                  <Grid Width="13" Height="13" VerticalAlignment="Center"><Ellipse Stroke="{DynamicResource Texte}" StrokeThickness="1.2"/><Path Data="M6.5,0 A6.5,6.5 0 0 1 6.5,13 Z" Fill="{DynamicResource Texte}"/></Grid>
+                  <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="Auto"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton GroupName="Theme" Tag="Clair" AutomationProperties.Name="Clair" ToolTip="Clair">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#xE706;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" FontWeight="Normal" VerticalAlignment="Center"/>
+                  <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="Clair"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton GroupName="Theme" Tag="Sombre" AutomationProperties.Name="Sombre" ToolTip="Sombre">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#xE708;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" FontWeight="Normal" VerticalAlignment="Center"/>
+                  <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="Sombre"/>
+                </StackPanel>
+              </RadioButton>
+            </UniformGrid>
+          </Border>
+          <DockPanel MinHeight="44">
+            <CheckBox x:Name="Demarrage" DockPanel.Dock="Right" AutomationProperties.Name="Démarrer avec Windows, à la place de TRCC"/>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Démarrer avec Windows"/>
+              <TextBlock Style="{StaticResource Note}" Text="À la place de TRCC"/>
+            </StackPanel>
+          </DockPanel>
+          <TextBlock x:Name="Version" Style="{StaticResource Note}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <DockPanel DockPanel.Dock="Top" Margin="20,20,20,10">
+          <Button x:Name="AjouterDonnee" DockPanel.Dock="Right" Background="{DynamicResource Fond}" Content="Choisir…" AutomationProperties.Name="Choisir les données affichées"/>
+          <Popup x:Name="Menu" PlacementTarget="{Binding ElementName=AjouterDonnee}" Placement="Bottom" HorizontalOffset="-236" VerticalOffset="6" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+            <Border Margin="12" Width="320" Background="{DynamicResource Carte}" BorderBrush="{DynamicResource Survol}" BorderThickness="1" CornerRadius="14" Padding="6">
+              <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.28"/></Border.Effect>
+              <ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel x:Name="Mesures" TextElement.Foreground="{DynamicResource Texte}"/>
+              </ScrollViewer>
+            </Border>
+          </Popup>
+          <TextBlock Style="{StaticResource Titre}" Margin="0" VerticalAlignment="Center" Text="Données"/>
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel Margin="12,2,12,16">
+            <TextBlock x:Name="AucuneDonnee" Style="{StaticResource Note}" Margin="8,6" Text="Choisissez une donnée, comme la température du processeur, pour l'afficher sur l'écran."/>
+            <ListBox x:Name="Donnees" AutomationProperties.Name="Données affichées" ItemContainerStyle="{StaticResource Ligne}">
+              <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+            </ListBox>
+            <StackPanel x:Name="Detail" Margin="8,0">
+              <Border Height="1" Background="{DynamicResource Survol}" Margin="0,12,0,8"/>
+              <DockPanel MinHeight="44">
+                <TextBlock VerticalAlignment="Center" Width="60" Text="Nom"/>
+                <TextBox x:Name="Etiquette" MaxLength="24" VerticalAlignment="Center" AutomationProperties.Name="Nom affiché, vide pour aucun"/>
+              </DockPanel>
+              <TextBlock Margin="0,8,0,4" Text="Style"/>
+              <Border Background="{DynamicResource Fond}" CornerRadius="8" Padding="2">
+              <UniformGrid x:Name="Polices" Rows="1">
+                <RadioButton GroupName="Police" Tag="Gras" Content="Gras"/>
+                <RadioButton GroupName="Police" Tag="Fin" Content="Fin"/>
+                <RadioButton GroupName="Police" Tag="Compteur" Content="Compteur"/>
+              </UniformGrid>
+              </Border>
+              <TextBlock Margin="0,14,0,2" Text="Couleur"/>
+              <UniformGrid x:Name="CouleursDonnee" Rows="1" Margin="-4,0">
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="" AutomationProperties.Name="Automatique : selon la température">
+                  <RadioButton.Background><LinearGradientBrush><GradientStop Color="#50E678" Offset="0.2"/><GradientStop Color="#FFAA28" Offset="0.5"/><GradientStop Color="#FF3C32" Offset="0.8"/></LinearGradientBrush></RadioButton.Background>
+                </RadioButton>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#FFFFFF" Background="#FFFFFF" AutomationProperties.Name="Blanc"/>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#FF5A50" Background="#FF5A50" AutomationProperties.Name="Rouge"/>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#FFAA28" Background="#FFAA28" AutomationProperties.Name="Orange"/>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#FFE14D" Background="#FFE14D" AutomationProperties.Name="Jaune"/>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#50E678" Background="#50E678" AutomationProperties.Name="Vert"/>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#4DA3FF" Background="#4DA3FF" AutomationProperties.Name="Bleu"/>
+                <RadioButton Style="{StaticResource Pastille}" GroupName="CouleurDonnee" Tag="#C08CFF" Background="#C08CFF" AutomationProperties.Name="Violet"/>
+              </UniformGrid>
+              <DockPanel MinHeight="44" Margin="0,4,0,0">
+                <TextBlock VerticalAlignment="Center" Width="60" Text="Taille"/>
+                <Slider x:Name="Taille" VerticalAlignment="Center" Minimum="0.05" Maximum="0.6" SmallChange="0.01" LargeChange="0.05" AutomationProperties.Name="Taille"/>
+              </DockPanel>
+              <DockPanel MinHeight="40">
+                <TextBlock VerticalAlignment="Center" Width="60" Text="Position"/>
+                <TextBlock x:Name="Position" VerticalAlignment="Center" Foreground="{DynamicResource Discret}" ToolTip="Flèches du clavier : 1 pixel. Avec Maj : 10 pixels."/>
+              </DockPanel>
+              <Button x:Name="RetirerDonnee" Margin="0,8,0,0" Background="{DynamicResource Fond}" Foreground="{DynamicResource Alerte}" Content="Retirer de l'écran"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+
+  <Grid x:Name="Voile" Background="#99000000" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle">
+    <Border x:Name="Boite" Background="{DynamicResource Carte}" CornerRadius="16" Padding="24" Width="380" VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+      <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
+      <StackPanel>
+        <TextBlock x:Name="Question" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+        <TextBlock x:Name="QuestionDetail" Margin="0,8,0,20" Foreground="{DynamicResource Discret}" TextWrapping="Wrap"/>
+        <UniformGrid Rows="1">
+          <Button x:Name="Non" Content="Annuler" Height="36" Margin="0,0,6,0" Background="{DynamicResource Fond}" Foreground="{DynamicResource Texte}"/>
+          <Button x:Name="Oui" Height="36" Margin="6,0,0,0" Style="{StaticResource Rouge}"/>
+        </UniformGrid>
+      </StackPanel>
+    </Border>
+  </Grid>
+  </Grid>
+</Window>

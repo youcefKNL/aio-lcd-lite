@@ -1,0 +1,4 @@
+*.exe
+*.bin
+sysinfo.txt
+!source/pilote/PawnIO_setup.exe

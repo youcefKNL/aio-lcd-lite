@@ -1,0 +1,5 @@
+LibreHardwareMonitor 0.9.6 et ses bibliothèques (dossier "capteurs"), sous licence MPL 2.0 : voir MPL-2.0.txt et LibreHardwareMonitor-tiers.txt.
+Fourni sans modification. Code source : https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/v0.9.6
+
+PawnIO 2.2.0, Copyright (C) 2026 namazso, sous licence GPL version 2 ou ultérieure : voir GPL-3.0.txt.
+Pilote fourni sans modification. Code source : https://github.com/namazso/PawnIO
